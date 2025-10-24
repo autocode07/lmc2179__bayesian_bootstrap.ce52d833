@@ -159,10 +159,6 @@ def bayesian_bootstrap_regression(X, y, statistic, n_replications, resample_size
     X_arr = np.array(X)
     y_arr = np.array(y)
     rng = np.random.default_rng(seed)
-    if low_mem:
-        weights = (rng.dirichlet([1] * len(X)) for _ in range(n_replications))
-    else:
-        weights = rng.dirichlet([1] * len(X), n_replications)
     for w in weights:
         if resample_size is None:
             s = statistic(X, y, w)
