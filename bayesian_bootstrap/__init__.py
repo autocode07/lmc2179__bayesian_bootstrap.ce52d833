@@ -137,6 +137,10 @@ def bayesian_bootstrap(X, statistic, n_replications, resample_size, low_mem=Fals
 
 
 def bayesian_bootstrap_regression(X, y, statistic, n_replications, resample_size, low_mem=False, seed=None):
+    samples = []
+    y_arr = np.array(y)
+    X_arr = np.array(X)
+    rng = np.random.default_rng(seed)
     """Simulate the posterior distribution of a statistic that uses dependent and independent variables.
 
     Parameter X: The observed data, independent variables (matrix like)
@@ -155,10 +159,6 @@ def bayesian_bootstrap_regression(X, y, statistic, n_replications, resample_size
 
     Returns: Samples from the posterior
     """
-    samples = []
-    X_arr = np.array(X)
-    y_arr = np.array(y)
-    rng = np.random.default_rng(seed)
     if low_mem:
         weights = (rng.dirichlet([1] * len(X)) for _ in range(n_replications))
     else:
