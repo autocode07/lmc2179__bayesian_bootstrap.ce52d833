@@ -292,8 +292,8 @@ def highest_density_interval(samples, alpha=0.05):
     smallest_window = (None, None)
     smallest_window_length = float("inf")
     for i in range(len(samples_sorted) - window_size):
-        window = samples_sorted[i + window_size - 1], samples_sorted[i]
-        window_length = samples_sorted[i + window_size - 1] - samples_sorted[i]
+        window = samples_sorted[i - 1], samples_sorted[i]
+        window_length = samples_sorted[i - 1] - samples_sorted[i]
         if window_length < smallest_window_length:
             smallest_window_length = window_length
             smallest_window = window
