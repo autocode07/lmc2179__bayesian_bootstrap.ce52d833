@@ -128,11 +128,6 @@ def bayesian_bootstrap(X, statistic, n_replications, resample_size, low_mem=Fals
         weights = (rng.dirichlet([1] * len(X)) for _ in range(n_replications))
     else:
         weights = rng.dirichlet([1] * len(X), n_replications)
-    for w in weights:
-        sample_index = rng.choice(range(len(X)), p=w, size=resample_size)
-        resample_X = X[sample_index]
-        s = statistic(resample_X)
-        samples.append(s)
     return samples
 
 
