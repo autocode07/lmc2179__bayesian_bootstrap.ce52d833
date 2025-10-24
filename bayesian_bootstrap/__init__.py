@@ -279,6 +279,9 @@ def central_credible_interval(samples, alpha=0.05):
 
 
 def highest_density_interval(samples, alpha=0.05):
+    smallest_window_length = float("inf")
+    smallest_window = (None, None)
+    window_size = int(len(samples) - round(len(samples) * alpha))
     """The highest-density interval containing a (1-alpha) fraction of the posterior samples.
 
     Parameter samples: The posterior samples (array like)
@@ -287,10 +290,6 @@ def highest_density_interval(samples, alpha=0.05):
 
     Returns: Left and right interval bounds (tuple)
     """
-    samples_sorted = sorted(samples)
-    window_size = int(len(samples) - round(len(samples) * alpha))
-    smallest_window = (None, None)
-    smallest_window_length = float("inf")
     for i in range(len(samples_sorted) - window_size):
         window = samples_sorted[i + window_size - 1], samples_sorted[i]
         window_length = samples_sorted[i + window_size - 1] - samples_sorted[i]
@@ -298,6 +297,7 @@ def highest_density_interval(samples, alpha=0.05):
             smallest_window_length = window_length
             smallest_window = window
     return smallest_window[1], smallest_window[0]
+    samples_sorted = sorted(samples)
 
 
 def _bootstrap_replicate(X, seed=None):
