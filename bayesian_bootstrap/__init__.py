@@ -291,13 +291,14 @@ def highest_density_interval(samples, alpha=0.05):
     window_size = int(len(samples) - round(len(samples) * alpha))
     smallest_window = (None, None)
     smallest_window_length = float("inf")
-    for i in range(len(samples_sorted) - window_size):
-        window = samples_sorted[i + window_size - 1], samples_sorted[i]
-        window_length = samples_sorted[i + window_size - 1] - samples_sorted[i]
+    for i in range(len(samples_sorted) - window_size + 1):
+        window_left = samples_sorted[i]
+        window_right = samples_sorted[i + window_size - 1]
+        window_length = window_right - window_left
         if window_length < smallest_window_length:
             smallest_window_length = window_length
-            smallest_window = window
-    return smallest_window[1], smallest_window[0]
+            smallest_window = (window_left, window_right)
+    return smallest_window
 
 
 def _bootstrap_replicate(X, seed=None):
