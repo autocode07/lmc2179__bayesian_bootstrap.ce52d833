@@ -120,8 +120,6 @@ def bayesian_bootstrap(X, statistic, n_replications, resample_size, low_mem=Fals
 
     Returns: Samples from the posterior
     """
-    if isinstance(X, list):
-        X = np.array(X)
     samples = []
     rng = np.random.default_rng(seed)
     if low_mem:
